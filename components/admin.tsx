@@ -164,6 +164,7 @@ export function SettingsForm() {
       <Check label={t("set.coffee")} checked={s.coffeeDeal} onChange={(coffeeDeal) => set({ coffeeDeal })} />
       <Check label={t("set.effects")} checked={s.effects} onChange={(effects) => set({ effects })} />
       <Check label={t("set.newYear")} checked={s.newYear} onChange={(newYear) => set({ newYear })} />
+      <Check label={t("set.winter")} checked={s.winter} onChange={(winter) => set({ winter })} />
       <button className="btn wide" disabled={busy}>{t("common.save")}</button>
     </form>
   );

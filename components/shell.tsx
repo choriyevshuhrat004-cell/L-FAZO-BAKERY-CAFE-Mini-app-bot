@@ -2,9 +2,11 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
+import { isWinter, tashkent } from "@/lib/format";
 import { webApp } from "./client";
 import { useMotion } from "./fx";
 import { useNewYear } from "./newyear";
+import { Snow } from "./snow";
 import { StoreProvider, useStore } from "./store";
 import { Icon, Load } from "./ui";
 
@@ -24,9 +26,12 @@ function Frame({ children }: { children: ReactNode }) {
   useMotion(menu?.settings.effects ?? true);
   const festive = useNewYear() !== null && !path.startsWith("/admin");
   useEffect(() => { document.documentElement.classList.toggle("ny", festive); }, [festive]);
+  const winter = !!menu?.settings.winter && isWinter(tashkent()) && !path.startsWith("/admin");
+  useEffect(() => { document.documentElement.classList.toggle("winter", winter); }, [winter]);
   useEffect(() => { window.scrollTo(0, 0); }, [path]);
   return (
     <>
+      {winter && <Snow on={menu!.settings.effects} />}
       <main className={path.startsWith("/admin") ? "page admin" : "page"}>{menu ? children : <Load error={error} reload={reload} />}</main>
       <nav className="tabbar" aria-label={t("nav.label")}>
         {NAV.map(([href, icon, key]) => <Link key={href} href={href} aria-current={path === href ? "page" : undefined}><i><Icon name={icon} />{icon === "cart" && n > 0 && <b>{n}</b>}</i><span>{t(key)}</span></Link>)}

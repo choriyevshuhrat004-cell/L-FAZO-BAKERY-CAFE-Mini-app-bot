@@ -24,4 +24,6 @@ export function newYearOf(day: string) {
   const [y, m, d] = day.slice(0, 10).split("-").map(Number);
   return m === 12 ? y + 1 : m === 1 && d <= 14 ? y : null;
 }
+/** Qish: dekabr, yanvar, fevral. */
+export const isWinter = (day: string) => ["12", "01", "02"].includes(day.slice(5, 7));
 export const TIMES = Array.from({ length: 48 }, (_, i) => `${String(i >> 1).padStart(2, "0")}:${i % 2 ? "30" : "00"}`);

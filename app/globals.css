@@ -126,3 +126,11 @@ input[role=switch]{appearance:none;width:50px;height:30px;border-radius:15px;bac
 @keyframes swing{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
 @keyframes bulb{50%{opacity:.35}}
 @media (max-width:359px){.ny-scene .brand img{width:160px}.ny-scene .hero-tab .btn{padding:0 10px}.ball.cream{display:none}}
+
+/* Qish: butun sahifa ortida qor, kartalar ustida qor uyumi */
+.winter body{background:none}
+.page-snow{position:fixed;height:100lvh;z-index:-1}
+.winter .track,.winter .points,.winter .wallet{position:relative}
+.winter .frame::before,.winter .track::before,.winter .points::before,.winter .wallet::before{content:"";position:absolute;left:-7px;right:-7px;top:-12px;height:27px;pointer-events:none;filter:drop-shadow(0 2px 1.5px #5b7f9566);
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 27' preserveAspectRatio='none'%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop stop-color='%23fff'/%3E%3Cstop offset='1' stop-color='%23dfecf4'/%3E%3C/linearGradient%3E%3Cpath fill='url(%23a)' d='M3 19C1 9 12 6 24 7C36 1 52 3 62 5C78 0 96 1 108 5C122 2 140 4 148 7C160 6 169 10 167 19C166 25 158 25 155 19C152 14 146 15 143 19C139 27 130 26 127 18C122 13 112 14 106 17C101 22 95 21 91 16C82 13 74 14 69 18C65 26 56 26 53 18C47 13 38 14 34 18C30 24 23 23 20 18C16 15 14 17 12 21C9 25 4 24 3 19Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+.winter .frame em{top:16px}

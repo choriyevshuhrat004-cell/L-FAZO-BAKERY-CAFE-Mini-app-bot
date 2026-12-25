@@ -1,0 +1,1803 @@
+{
+ "categories": [
+  {
+   "slug": "nonushta",
+   "uz": "Nonushta",
+   "ru": "Завтраки"
+  },
+  {
+   "slug": "sendvich",
+   "uz": "Sendvichlar",
+   "ru": "Сэндвичи"
+  },
+  {
+   "slug": "kofe",
+   "uz": "Kofe",
+   "ru": "Кофе"
+  },
+  {
+   "slug": "matcha",
+   "uz": "Matcha",
+   "ru": "Матча"
+  },
+  {
+   "slug": "desert",
+   "uz": "Desertlar",
+   "ru": "Десерты"
+  },
+  {
+   "slug": "non",
+   "uz": "Non va kruassan",
+   "ru": "Хлеб и круассаны"
+  },
+  {
+   "slug": "somsa",
+   "uz": "Somsa va rulet",
+   "ru": "Самса и рулет"
+  },
+  {
+   "slug": "limonad",
+   "uz": "Limonad",
+   "ru": "Лимонады"
+  },
+  {
+   "slug": "fresh",
+   "uz": "Fresh sharbat",
+   "ru": "Фреши"
+  },
+  {
+   "slug": "choy",
+   "uz": "Choy",
+   "ru": "Чай"
+  },
+  {
+   "slug": "kokteyl",
+   "uz": "Sutli kokteyl",
+   "ru": "Молочные коктейли"
+  }
+ ],
+ "products": [
+  {
+   "cat": "nonushta",
+   "uz": "Ingliz nonushtasi",
+   "ru": "Английский завтрак",
+   "desc_uz": "Sosiska, tuxum, baget, dudlangan mol go‘shti, quritilgan pomidor",
+   "desc_ru": "Сосиски, яйцо, багет, копчёная говядина, вяленые томаты",
+   "image": "/menu/ingliz-nonushta.webp",
+   "hit": true,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 79000
+    }
+   ]
+  },
+  {
+   "cat": "nonushta",
+   "uz": "Miks nonushta",
+   "ru": "Микс завтрак",
+   "desc_uz": "Yunon yogurti, mango, shaftoli, golubika, granola, malina, yalpiz, chia urug‘i",
+   "desc_ru": "Греческий йогурт, манго, персик, голубика, гранола, малина, мята, семена чиа",
+   "image": "/menu/miks.webp",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 89000
+    }
+   ]
+  },
+  {
+   "cat": "nonushta",
+   "uz": "Kurka go‘shtli omlet",
+   "ru": "Омлет с индейкой",
+   "desc_uz": "Omlet, kurka vetchinasi, ko‘katli yog‘, qaymoqli zanjabil sousi, cherri",
+   "desc_ru": "Омлет, ветчина из индейки, зелёное масло, сливочный соус с имбирём, черри",
+   "image": "/menu/omlet-kurka.webp",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 59000
+    }
+   ]
+  },
+  {
+   "cat": "nonushta",
+   "uz": "Losos bilan katta nonushta",
+   "ru": "Большой завтрак с лососем",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 79000
+    }
+   ]
+  },
+  {
+   "cat": "nonushta",
+   "uz": "Mortadella bilan katta nonushta",
+   "ru": "Большой завтрак с мортаделлой",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 79000
+    }
+   ]
+  },
+  {
+   "cat": "nonushta",
+   "uz": "Turkcha kotlet va bavar kolbasali katta nonushta",
+   "ru": "Большой завтрак с турецкой котлетой и баварской колбаской",
+   "desc_uz": "Tartin bilan beriladi",
+   "desc_ru": "Подаётся с тартином",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 79000
+    }
+   ]
+  },
+  {
+   "cat": "nonushta",
+   "uz": "Kurka go‘shtli shakshuka",
+   "ru": "Шакшука с индейкой",
+   "desc_uz": "Shakshuka, kurka vetchinasi, pista, viola pishlog‘i, ko‘katlar",
+   "desc_ru": "Шакшука, ветчина из индейки, фисташки, виола, микс зелени",
+   "image": "/menu/shakshuka-kurka.webp",
+   "hit": true,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 69000
+    }
+   ]
+  },
+  {
+   "cat": "nonushta",
+   "uz": "Mol go‘shtli shakshuka",
+   "ru": "Шакшука с говядиной",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 79000
+    }
+   ]
+  },
+  {
+   "cat": "nonushta",
+   "uz": "Ko‘katli oladi va dudlangan mol go‘shti",
+   "ru": "Оладьи с зеленью и копчёной говядиной",
+   "desc_uz": "Ko‘katli oladi, dudlangan mol go‘shti, avokado mussi, cherri, ko‘katlar",
+   "desc_ru": "Оладьи из зелени, копчёная говядина, мусс из авокадо, черри, микс зелени",
+   "image": "/menu/kokatli-oladi.webp",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 69000
+    }
+   ]
+  },
+  {
+   "cat": "nonushta",
+   "uz": "Turkcha tuxum",
+   "ru": "Яйца по-турецки",
+   "desc_uz": "Tuxum, bolgar qalampiri, paprika yog‘i, ko‘katlar",
+   "desc_ru": "Яйцо, болгарский перец, масло паприки, микс зелени",
+   "image": "/menu/turkcha-tuxum.webp",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 59000
+    }
+   ]
+  },
+  {
+   "cat": "nonushta",
+   "uz": "Lososli dranik",
+   "ru": "Драники с лососем",
+   "desc_uz": "Dranik, tuzlangan forel, avokado mussi, tuxum, ko‘katlar",
+   "desc_ru": "Драники, слабосолёная форель, мусс из авокадо, яйцо, микс зелени",
+   "image": "/menu/draniki.webp",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 79000
+    }
+   ]
+  },
+  {
+   "cat": "nonushta",
+   "uz": "Suli bo‘tqasi",
+   "ru": "Овсянка",
+   "desc_uz": "Suli, sut, keshyu, malina, golubika",
+   "desc_ru": "Овсянка, молоко, кешью, малина, голубика",
+   "image": "/menu/suli.webp",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 49000
+    }
+   ]
+  },
+  {
+   "cat": "nonushta",
+   "uz": "Guruchli bo‘tqa",
+   "ru": "Рисовая каша",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 49000
+    }
+   ]
+  },
+  {
+   "cat": "nonushta",
+   "uz": "Sirniki",
+   "ru": "Сырники",
+   "desc_uz": "Sirniki, malina, meva pyuresi, yalpiz",
+   "desc_ru": "Сырники, малина, пюре, мята",
+   "image": "/menu/sirniki.webp",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 49000
+    }
+   ]
+  },
+  {
+   "cat": "nonushta",
+   "uz": "Klassik blinchik",
+   "ru": "Классические блины",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 49000
+    }
+   ]
+  },
+  {
+   "cat": "sendvich",
+   "uz": "«Sezar» sendvichi",
+   "ru": "Сэндвич «Цезарь»",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "/menu/sezar.webp",
+   "hit": true,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 59000
+    }
+   ]
+  },
+  {
+   "cat": "sendvich",
+   "uz": "Kurka go‘shtli sendvich",
+   "ru": "Сэндвич с индейкой",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "/menu/kurka-sendvich.webp",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 59000
+    }
+   ]
+  },
+  {
+   "cat": "sendvich",
+   "uz": "Dudlangan mol go‘shtli sendvich",
+   "ru": "Сэндвич с варёно-копчёной говядиной",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "/menu/rostbif.webp",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 59000
+    }
+   ]
+  },
+  {
+   "cat": "sendvich",
+   "uz": "«Krispi chiken» sendvichi",
+   "ru": "Сэндвич «Криспи чикен»",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "/menu/tovuq-sendvich.webp",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 59000
+    }
+   ]
+  },
+  {
+   "cat": "sendvich",
+   "uz": "Toster nonli sendvich",
+   "ru": "Сэндвич с тостерным хлебом",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 49000
+    }
+   ]
+  },
+  {
+   "cat": "sendvich",
+   "uz": "Tovuqli kruassan sendvich",
+   "ru": "Сэндвич в круассане с курицей",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 49000
+    }
+   ]
+  },
+  {
+   "cat": "kofe",
+   "uz": "Kapuchino",
+   "ru": "Капучино",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "/menu/kapuchino.webp",
+   "hit": true,
+   "variants": [
+    {
+     "uz": "Kichik",
+     "ru": "Маленький",
+     "price": 33000
+    },
+    {
+     "uz": "Katta",
+     "ru": "Большой",
+     "price": 37000
+    }
+   ]
+  },
+  {
+   "cat": "kofe",
+   "uz": "Latte",
+   "ru": "Латте",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "/menu/latte.webp",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "Kichik",
+     "ru": "Маленький",
+     "price": 34000
+    },
+    {
+     "uz": "Katta",
+     "ru": "Большой",
+     "price": 39000
+    }
+   ]
+  },
+  {
+   "cat": "kofe",
+   "uz": "Amerikano",
+   "ru": "Американо",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "Kichik",
+     "ru": "Маленький",
+     "price": 25000
+    },
+    {
+     "uz": "Katta",
+     "ru": "Большой",
+     "price": 27000
+    }
+   ]
+  },
+  {
+   "cat": "kofe",
+   "uz": "Raf",
+   "ru": "Раф",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "Kichik",
+     "ru": "Маленький",
+     "price": 37000
+    },
+    {
+     "uz": "Katta",
+     "ru": "Большой",
+     "price": 42000
+    }
+   ]
+  },
+  {
+   "cat": "kofe",
+   "uz": "Flet uayt",
+   "ru": "Флэт уайт",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "Kichik",
+     "ru": "Маленький",
+     "price": 37000
+    },
+    {
+     "uz": "Katta",
+     "ru": "Большой",
+     "price": 42000
+    }
+   ]
+  },
+  {
+   "cat": "kofe",
+   "uz": "Espresso",
+   "ru": "Эспрессо",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "Bir porsiya",
+     "ru": "Сингл",
+     "price": 22000
+    },
+    {
+     "uz": "Ikki porsiya",
+     "ru": "Дабл",
+     "price": 25000
+    }
+   ]
+  },
+  {
+   "cat": "kofe",
+   "uz": "Muzli latte",
+   "ru": "Айс латте",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "/menu/ays-latte.webp",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 39000
+    }
+   ]
+  },
+  {
+   "cat": "kofe",
+   "uz": "Muzli kapuchino",
+   "ru": "Айс капучино",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 39000
+    }
+   ]
+  },
+  {
+   "cat": "kofe",
+   "uz": "Muzli amerikano",
+   "ru": "Айс американо",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 37000
+    }
+   ]
+  },
+  {
+   "cat": "kofe",
+   "uz": "Issiq shokolad",
+   "ru": "Горячий шоколад",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 32000
+    }
+   ]
+  },
+  {
+   "cat": "kofe",
+   "uz": "Kakao",
+   "ru": "Какао",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 30000
+    }
+   ]
+  },
+  {
+   "cat": "matcha",
+   "uz": "Matcha kapuchino",
+   "ru": "Матча капучино",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "Oddiy",
+     "ru": "Классическая",
+     "price": 39000
+    },
+    {
+     "uz": "Mangoli",
+     "ru": "С манго",
+     "price": 49000
+    },
+    {
+     "uz": "Qulupnayli",
+     "ru": "С клубникой",
+     "price": 49000
+    }
+   ]
+  },
+  {
+   "cat": "matcha",
+   "uz": "Matcha latte",
+   "ru": "Матча латте",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "Oddiy",
+     "ru": "Классическая",
+     "price": 39000
+    },
+    {
+     "uz": "Mangoli",
+     "ru": "С манго",
+     "price": 49000
+    },
+    {
+     "uz": "Qulupnayli",
+     "ru": "С клубникой",
+     "price": 49000
+    }
+   ]
+  },
+  {
+   "cat": "matcha",
+   "uz": "Muzli matcha kapuchino",
+   "ru": "Айс капучино матча",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "Oddiy",
+     "ru": "Классическая",
+     "price": 39000
+    },
+    {
+     "uz": "Mangoli",
+     "ru": "С манго",
+     "price": 49000
+    },
+    {
+     "uz": "Qulupnayli",
+     "ru": "С клубникой",
+     "price": 49000
+    }
+   ]
+  },
+  {
+   "cat": "matcha",
+   "uz": "Muzli matcha latte",
+   "ru": "Айс латте матча",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "Oddiy",
+     "ru": "Классическая",
+     "price": 39000
+    },
+    {
+     "uz": "Mangoli",
+     "ru": "С манго",
+     "price": 49000
+    },
+    {
+     "uz": "Qulupnayli",
+     "ru": "С клубникой",
+     "price": 49000
+    }
+   ]
+  },
+  {
+   "cat": "desert",
+   "uz": "Olmali zefir (1 dona)",
+   "ru": "Яблочный зефир (1 шт)",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "/menu/zefir.webp",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 12000
+    }
+   ]
+  },
+  {
+   "cat": "desert",
+   "uz": "Funduk va kofeli tryufel",
+   "ru": "Трюфель с фундуком и кофе",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "/menu/tryufel-funduk.webp",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 12000
+    }
+   ]
+  },
+  {
+   "cat": "desert",
+   "uz": "Pistali tryufel",
+   "ru": "Трюфель с фисташкой",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "/menu/tryufel-pista.webp",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 12000
+    }
+   ]
+  },
+  {
+   "cat": "desert",
+   "uz": "Kartoshka pirojniysi",
+   "ru": "Пирожное картошка",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 15000
+    }
+   ]
+  },
+  {
+   "cat": "desert",
+   "uz": "Italyan profitroli (1 dona)",
+   "ru": "Итальянские профитроли (1 шт)",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 20000
+    }
+   ]
+  },
+  {
+   "cat": "desert",
+   "uz": "Ingliz limonli pechenyesi (100 g)",
+   "ru": "Английское лимонное печенье (100 г)",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 25000
+    }
+   ]
+  },
+  {
+   "cat": "desert",
+   "uz": "Apelsin va karamelli sendvich pechenye",
+   "ru": "Печенье сэндвич с апельсином и карамелью",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "/menu/pechene-sendvich.webp",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 35000
+    }
+   ]
+  },
+  {
+   "cat": "desert",
+   "uz": "Bodomli madlen",
+   "ru": "Печенье мадлен со слайсом миндаля",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 35000
+    }
+   ]
+  },
+  {
+   "cat": "desert",
+   "uz": "Afg‘on pirojniysi",
+   "ru": "Афганское пирожное",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 39000
+    }
+   ]
+  },
+  {
+   "cat": "desert",
+   "uz": "Karamelli yong‘oqlar",
+   "ru": "Орехи в карамели",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 39000
+    }
+   ]
+  },
+  {
+   "cat": "desert",
+   "uz": "Snikers pirojniysi",
+   "ru": "Пирожное Сникерс",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 49000
+    }
+   ]
+  },
+  {
+   "cat": "desert",
+   "uz": "Pistali pirojniy",
+   "ru": "Фисташковое пирожное",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 49000
+    }
+   ]
+  },
+  {
+   "cat": "desert",
+   "uz": "Shaftoli va franjipanli tartaletka",
+   "ru": "Персиковая тарталетка с франжипаном",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 49000
+    }
+   ]
+  },
+  {
+   "cat": "desert",
+   "uz": "Limonli tartaletka",
+   "ru": "Лимонная тарталетка",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "/menu/limon-tartaletka.webp",
+   "hit": true,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 49000
+    }
+   ]
+  },
+  {
+   "cat": "desert",
+   "uz": "Malina va pistali tartaletka",
+   "ru": "Тарталетка малина-фисташка",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 49000
+    }
+   ]
+  },
+  {
+   "cat": "desert",
+   "uz": "Shokolad va bodomli tartaletka",
+   "ru": "Шоколадно-миндальная тарталетка",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 49000
+    }
+   ]
+  },
+  {
+   "cat": "desert",
+   "uz": "Napoleon torti (150 g)",
+   "ru": "Торт Наполеон (150 г)",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "/menu/napoleon.webp",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 49000
+    }
+   ]
+  },
+  {
+   "cat": "desert",
+   "uz": "Medovik (bo‘lak)",
+   "ru": "Медовик (кусок)",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "/menu/medovik.webp",
+   "hit": true,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 49000
+    }
+   ]
+  },
+  {
+   "cat": "desert",
+   "uz": "Tiramisu",
+   "ru": "Тирамису",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 49000
+    }
+   ]
+  },
+  {
+   "cat": "desert",
+   "uz": "Shokolad va yong‘oqli muss",
+   "ru": "Шоколадно-ореховый мусс",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 59000
+    }
+   ]
+  },
+  {
+   "cat": "desert",
+   "uz": "Mangoli muss",
+   "ru": "Манговый мусс",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 59000
+    }
+   ]
+  },
+  {
+   "cat": "desert",
+   "uz": "Vanilli muss",
+   "ru": "Ванильный мусс",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 59000
+    }
+   ]
+  },
+  {
+   "cat": "desert",
+   "uz": "Lé Fazo Fistacho",
+   "ru": "Lé Fazo Fistacho",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 59000
+    }
+   ]
+  },
+  {
+   "cat": "desert",
+   "uz": "Yapon vanilli chizkeyki",
+   "ru": "Японский ванильный чизкейк",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 59000
+    }
+   ]
+  },
+  {
+   "cat": "desert",
+   "uz": "Zaxer torti (butun)",
+   "ru": "Торт Захер (целый)",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 220000
+    }
+   ]
+  },
+  {
+   "cat": "non",
+   "uz": "Pomidor va zaytunli tartin",
+   "ru": "Тартин с помидорами и оливками",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "Mini",
+     "ru": "Мини",
+     "price": 18000
+    },
+    {
+     "uz": "Katta",
+     "ru": "Большой",
+     "price": 30000
+    }
+   ]
+  },
+  {
+   "cat": "non",
+   "uz": "Qaymoqli tartin",
+   "ru": "Тартин со сливками",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "Mini",
+     "ru": "Мини",
+     "price": 12000
+    },
+    {
+     "uz": "Katta",
+     "ru": "Большой",
+     "price": 25000
+    }
+   ]
+  },
+  {
+   "cat": "non",
+   "uz": "Butun donli tartin",
+   "ru": "Цельнозерновой тартин",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "Mini",
+     "ru": "Мини",
+     "price": 12000
+    },
+    {
+     "uz": "Katta",
+     "ru": "Большой",
+     "price": 25000
+    }
+   ]
+  },
+  {
+   "cat": "non",
+   "uz": "Donli tartin",
+   "ru": "Зерновой тартин",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "Mini",
+     "ru": "Мини",
+     "price": 12000
+    },
+    {
+     "uz": "Katta",
+     "ru": "Большой",
+     "price": 25000
+    }
+   ]
+  },
+  {
+   "cat": "non",
+   "uz": "Borodino noni",
+   "ru": "Бородинский хлеб",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "Mini",
+     "ru": "Мини",
+     "price": 12000
+    },
+    {
+     "uz": "Katta",
+     "ru": "Большой",
+     "price": 25000
+    }
+   ]
+  },
+  {
+   "cat": "non",
+   "uz": "Klassik mini baget",
+   "ru": "Классический багет мини",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 12000
+    }
+   ]
+  },
+  {
+   "cat": "non",
+   "uz": "Sarimsoqli baget",
+   "ru": "Багет с чесноком",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 12000
+    }
+   ]
+  },
+  {
+   "cat": "non",
+   "uz": "Klassik kruassan",
+   "ru": "Круассан классический",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 30000
+    }
+   ]
+  },
+  {
+   "cat": "non",
+   "uz": "Ichlikli kruassan",
+   "ru": "Круассан с начинками",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 35000
+    }
+   ]
+  },
+  {
+   "cat": "non",
+   "uz": "Kapalak shaklidagi kruassan",
+   "ru": "Круассан в форме бабочки",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 30000
+    }
+   ]
+  },
+  {
+   "cat": "non",
+   "uz": "Yulduz shaklidagi kruassan",
+   "ru": "Круассан в форме звезды",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 30000
+    }
+   ]
+  },
+  {
+   "cat": "somsa",
+   "uz": "Ko‘knorili rulet",
+   "ru": "Маковый рулет",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 24000
+    }
+   ]
+  },
+  {
+   "cat": "somsa",
+   "uz": "Pishloq va ismaloqli somsa",
+   "ru": "Самса с сыром и шпинатом",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 30000
+    }
+   ]
+  },
+  {
+   "cat": "somsa",
+   "uz": "Go‘shtli somsa",
+   "ru": "Самса с мясом",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 35000
+    }
+   ]
+  },
+  {
+   "cat": "limonad",
+   "uz": "Klassik moxito",
+   "ru": "Классический мохито",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "0,5 l",
+     "ru": "0,5 л",
+     "price": 49000
+    },
+    {
+     "uz": "1 l",
+     "ru": "1 л",
+     "price": 79000
+    }
+   ]
+  },
+  {
+   "cat": "limonad",
+   "uz": "Maymunjon va shaftoli",
+   "ru": "Ежевика-персик",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "0,5 l",
+     "ru": "0,5 л",
+     "price": 49000
+    },
+    {
+     "uz": "1 l",
+     "ru": "1 л",
+     "price": 89000
+    }
+   ]
+  },
+  {
+   "cat": "limonad",
+   "uz": "Qulupnay va banan",
+   "ru": "Клубника-банан",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "0,5 l",
+     "ru": "0,5 л",
+     "price": 49000
+    },
+    {
+     "uz": "1 l",
+     "ru": "1 л",
+     "price": 89000
+    }
+   ]
+  },
+  {
+   "cat": "limonad",
+   "uz": "Lichi va malina",
+   "ru": "Личи-малина",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "0,5 l",
+     "ru": "0,5 л",
+     "price": 49000
+    },
+    {
+     "uz": "1 l",
+     "ru": "1 л",
+     "price": 89000
+    }
+   ]
+  },
+  {
+   "cat": "limonad",
+   "uz": "Mango va olcha",
+   "ru": "Манго-вишня",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "0,5 l",
+     "ru": "0,5 л",
+     "price": 49000
+    },
+    {
+     "uz": "1 l",
+     "ru": "1 л",
+     "price": 89000
+    }
+   ]
+  },
+  {
+   "cat": "limonad",
+   "uz": "Mango va marakuyya",
+   "ru": "Манго-маракуйя",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "0,5 l",
+     "ru": "0,5 л",
+     "price": 49000
+    },
+    {
+     "uz": "1 l",
+     "ru": "1 л",
+     "price": 89000
+    }
+   ]
+  },
+  {
+   "cat": "limonad",
+   "uz": "Marakuyya va apelsin",
+   "ru": "Маракуйя-апельсин",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "0,5 l",
+     "ru": "0,5 л",
+     "price": 49000
+    },
+    {
+     "uz": "1 l",
+     "ru": "1 л",
+     "price": 89000
+    }
+   ]
+  },
+  {
+   "cat": "fresh",
+   "uz": "Apelsin fresh (0,5 l)",
+   "ru": "Апельсиновый фреш (0,5 л)",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 55000
+    }
+   ]
+  },
+  {
+   "cat": "fresh",
+   "uz": "Sabzi fresh (0,5 l)",
+   "ru": "Морковный фреш (0,5 л)",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 25000
+    }
+   ]
+  },
+  {
+   "cat": "fresh",
+   "uz": "Olma fresh (0,5 l)",
+   "ru": "Яблочный фреш (0,5 л)",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 30000
+    }
+   ]
+  },
+  {
+   "cat": "fresh",
+   "uz": "Olma va sabzi fresh (0,5 l)",
+   "ru": "Фреш яблоко-морковь (0,5 л)",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 35000
+    }
+   ]
+  },
+  {
+   "cat": "choy",
+   "uz": "Karak choy",
+   "ru": "Карак чай",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 30000
+    }
+   ]
+  },
+  {
+   "cat": "choy",
+   "uz": "Malina va yalpizli choy",
+   "ru": "Чай малина-мята",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 55000
+    }
+   ]
+  },
+  {
+   "cat": "choy",
+   "uz": "Fazo mevali choyi",
+   "ru": "Фруктовый чай от Fazo",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 55000
+    }
+   ]
+  },
+  {
+   "cat": "choy",
+   "uz": "Erl Grey choyi",
+   "ru": "Чай эрл-грей",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 25000
+    }
+   ]
+  },
+  {
+   "cat": "choy",
+   "uz": "Yasminli choy",
+   "ru": "Жасминовый чай",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 25000
+    }
+   ]
+  },
+  {
+   "cat": "choy",
+   "uz": "Ko‘k yoki qora choy",
+   "ru": "Чай зелёный/чёрный",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 15000
+    }
+   ]
+  },
+  {
+   "cat": "choy",
+   "uz": "Qulupnay va aloeli choy",
+   "ru": "Чай клубника-алоэ",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 65000
+    }
+   ]
+  },
+  {
+   "cat": "choy",
+   "uz": "Zanjabilli choy",
+   "ru": "Чай с имбирём",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 29000
+    }
+   ]
+  },
+  {
+   "cat": "choy",
+   "uz": "Limonli choy",
+   "ru": "Чай с лимоном",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 29000
+    }
+   ]
+  },
+  {
+   "cat": "choy",
+   "uz": "Sencha choyi",
+   "ru": "Чай сэнча",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 25000
+    }
+   ]
+  },
+  {
+   "cat": "choy",
+   "uz": "Rezavor mevali choy",
+   "ru": "Чай ягодный",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 55000
+    }
+   ]
+  },
+  {
+   "cat": "kokteyl",
+   "uz": "Sutli kokteyl",
+   "ru": "Молочный коктейль",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "Bananli",
+     "ru": "Банановый",
+     "price": 45000
+    },
+    {
+     "uz": "Vanilli",
+     "ru": "Ванильный",
+     "price": 45000
+    },
+    {
+     "uz": "Qulupnayli",
+     "ru": "Клубничный",
+     "price": 45000
+    }
+   ]
+  },
+  {
+   "cat": "kokteyl",
+   "uz": "Qulupnay va oreo milksheyk",
+   "ru": "Клубничный Орео милкшейк",
+   "desc_uz": "",
+   "desc_ru": "",
+   "image": "",
+   "hit": false,
+   "variants": [
+    {
+     "uz": "",
+     "ru": "",
+     "price": 55000
+    }
+   ]
+  }
+ ],
+ "promos": [
+  {
+   "title_uz": "Shirinliklar menyusi yangilandi",
+   "title_ru": "Обновили меню десертов",
+   "text_uz": "Yangi musslar va pirojniylarni tatib ko‘ring",
+   "text_ru": "Попробуйте новые муссы и пирожные",
+   "image": "/promo-desert.webp",
+   "cat": "desert"
+  },
+  {
+   "title_uz": "Tabiiy zakvaskali non",
+   "title_ru": "Хлеб на натуральной закваске",
+   "text_uz": "Har kuni yangi yopilgan tartin va baget",
+   "text_ru": "Свежий тартин и багет каждый день",
+   "image": "/promo-non.webp",
+   "cat": "non"
+  }
+ ]
+}

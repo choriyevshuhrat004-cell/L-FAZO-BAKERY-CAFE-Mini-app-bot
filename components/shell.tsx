@@ -1,0 +1,32 @@
+"use client";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, type ReactNode } from "react";
+import { webApp } from "./client";
+import { StoreProvider, useStore } from "./store";
+import { Icon, Load } from "./ui";
+
+const NAV = [["/", "home", "nav.home"], ["/menu", "menu", "nav.menu"], ["/cart", "cart", "nav.cart"], ["/profile", "user", "nav.profile"]] as const;
+function Frame({ children }: { children: ReactNode }) {
+  const { t, menu, error, reload, cart } = useStore(), path = usePathname(), router = useRouter();
+  const n = cart.reduce((s, i) => s + i.qty, 0), root = path === "/";
+  useEffect(() => {
+    const w = webApp();
+    if (!w?.initData || !w.isVersionAtLeast("6.1")) return;
+    if (root) { w.BackButton.hide(); return; }
+    // Botdan to‘g‘ridan-to‘g‘ri ichki sahifaga kirilganda tarix bo‘sh bo‘ladi.
+    const back = () => (window.history.length > 1 ? router.back() : router.push("/"));
+    w.BackButton.show(); w.BackButton.onClick(back);
+    return () => w.BackButton.offClick(back);
+  }, [root, router]);
+  useEffect(() => { window.scrollTo(0, 0); }, [path]);
+  return (
+    <>
+      <main className={path.startsWith("/admin") ? "page admin" : "page"}>{menu ? children : <Load error={error} reload={reload} />}</main>
+      <nav className="tabbar" aria-label={t("nav.label")}>
+        {NAV.map(([href, icon, key]) => <Link key={href} href={href} aria-current={path === href ? "page" : undefined}><i><Icon name={icon} />{icon === "cart" && n > 0 && <b>{n}</b>}</i><span>{t(key)}</span></Link>)}
+      </nav>
+    </>
+  );
+}
+export const Shell = ({ children }: { children: ReactNode }) => <StoreProvider><Frame>{children}</Frame></StoreProvider>;

@@ -116,7 +116,7 @@ describe.skipIf(!DB)("API", async () => {
   it("ovozli salom faqat birinchi Start’da, bormasa oddiy xabar ketadi", async () => {
     const start = async (id: number, text = "/start") => { sent.length = 0; await call(hook, "POST", { headers: { "x-telegram-bot-api-secret-token": webhookSecret(TOKEN) }, body: { message: { message_id: 1, chat: { id, type: "private" }, from: { id, first_name: "Nodira" }, text } } }); return sent.map((s) => s.method); };
     expect(await start(701, "salom")).toEqual(["sendMessage"]);
-    expect(await start(701)).toEqual(["sendVoice"]); expect(sent[0].body).toMatchObject({ voice: "https://test.uz/salom.ogg" }); expect(sent[0].body.caption).toContain("Nodira"); expect(sent[0].body.reply_markup.inline_keyboard).toHaveLength(2);
+    expect(await start(701)).toEqual(["sendVoice"]); expect(sent[0].body).toMatchObject({ voice: "https://test.uz/salom-uz.ogg" }); expect(sent[0].body.caption).toContain("Nodira"); expect(sent[0].body.reply_markup.inline_keyboard).toHaveLength(2);
     expect(await start(701)).toEqual(["sendMessage"]);
     replies[702] = [{ error_code: 400, description: "VOICE_MESSAGES_FORBIDDEN" }]; expect(await start(702)).toEqual(["sendVoice", "sendMessage"]);
     await set({ voice: false }); expect(await start(703)).toEqual(["sendMessage"]); await set({});
@@ -160,7 +160,7 @@ describe.skipIf(!DB)("API", async () => {
   it("bot: maxfiy kalit, salom va egalik havolasi", async () => {
     const msg = (from: any, text: string, key = webhookSecret(TOKEN)) => call(hook, "POST", { headers: { "x-telegram-bot-api-secret-token": key }, body: { message: { message_id: 1, chat: { id: from.id, type: "private" }, from, text } } });
     expect((await msg(ali, "/start", "x")).status).toBe(401);
-    await msg(ivan, "/start"); expect(sent.at(-1)!.body.caption).toContain("Здравствуйте");
+    await msg(ivan, "/start"); expect(sent.at(-1)!.body.caption).toContain("Здравствуйте"); expect(sent.at(-1)!.body.voice).toBe("https://test.uz/salom-ru.ogg");
     const code = "a".repeat(32); process.env.ADMIN_CLAIM_HASH = crypto.createHash("sha256").update(code).digest("hex");
     await msg(ali, `/start admin_${"b".repeat(32)}`); expect((await call(me, "GET", { user: ali })).json.is_admin).toBe(false);
     await msg(ali, `/start admin_${code}`); expect((await call(me, "GET", { user: ali })).json.is_admin).toBe(true);

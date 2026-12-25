@@ -70,6 +70,6 @@ export const POST = (req: Request) =>
     const text = t("bot.welcome", { name: msg.from.first_name }), reply_markup = { inline_keyboard: [openButton(t("bot.order"), "/menu"), [...openButton(t("bot.cake"), "/cake"), ...openButton(t("bot.table"), "/table")]] };
     // Birinchi Start: ovozli salom, matn va tugmalar uning ostida. Ovoz bormasa (mijoz taqiqlagan bo‘lishi mumkin), oddiy xabar ketadi.
     if (user && msg.text?.startsWith("/start") && (await getSettings()).voice && (await one("update users set greeted=true where id=$1 and not greeted returning id", [user.id])))
-      if (await tg("sendVoice", { chat_id, voice: `${appUrl()}/salom.ogg`, caption: text, reply_markup }, 15000)) return;
+      if (await tg("sendVoice", { chat_id, voice: `${appUrl()}/salom-${user.lang}.ogg`, caption: text, reply_markup }, 15000)) return;
     await tg("sendMessage", { chat_id, text, reply_markup });
   });

@@ -1,9 +1,9 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useStore } from "@/components/store";
-import { Clients, MenuAdmin, Orders, Promos, Requests, SettingsForm } from "@/components/admin";
+import { Broadcasts, Clients, MenuAdmin, Orders, Promos, Requests, SettingsForm } from "@/components/admin";
 import { Empty } from "@/components/ui";
-const TABS = { orders: Orders, requests: Requests, menu: MenuAdmin, promos: Promos, clients: Clients, settings: SettingsForm };
+const TABS = { orders: Orders, requests: Requests, menu: MenuAdmin, promos: Promos, broadcasts: Broadcasts, clients: Clients, settings: SettingsForm };
 type Tab = keyof typeof TABS;
 export default function Admin() {
   const { t, me } = useStore(), [tab, setTab] = useState<Tab>("orders");

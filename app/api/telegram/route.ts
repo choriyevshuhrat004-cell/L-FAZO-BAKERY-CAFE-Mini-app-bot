@@ -1,15 +1,24 @@
 import crypto from "node:crypto";
 import { ApiError, respond, upsertUser } from "@/lib/api";
-import { one } from "@/lib/db";
+import { newsButton } from "@/lib/broadcast";
+import { one, q } from "@/lib/db";
 import { toLang, translator, type TextKey } from "@/lib/i18n";
 import { moveOrder, moveReq, openButton, statusKey } from "@/lib/orders";
 import { reviewReceipt } from "@/lib/payments";
 import type { OrderStatus } from "@/lib/types";
 import { tg, webhookSecret, type TgUser } from "@/lib/telegram";
 
-type Msg = { message_id: number; chat: { id: number; type: string }; from?: TgUser; text?: string };
+type Msg = { message_id: number; chat: { id: number; type: string }; from?: TgUser; text?: string; reply_markup?: { inline_keyboard: { callback_data?: string }[][] } };
 type Update = { message?: Msg; callback_query?: { id: string; from: TgUser; data?: string; message?: Msg } };
 
+/** Mijoz aksiya xabarlarini o‘chirdi yoki qayta yoqdi. */
+async function onNews(c: NonNullable<Update["callback_query"]>) {
+  const on = c.data === "news:on", { lang } = await upsertUser(c.from);
+  await q("update users set news=$2 where id=$1", [c.from.id, on]);
+  await tg("answerCallbackQuery", { callback_query_id: c.id, text: translator(lang)(on ? "bot.newsOnDone" : "bot.newsOffDone"), show_alert: true });
+  const rows = c.message?.reply_markup?.inline_keyboard;
+  if (c.message && rows) await tg("editMessageReplyMarkup", { chat_id: c.message.chat.id, message_id: c.message.message_id, reply_markup: { inline_keyboard: rows.map((r) => (r[0]?.callback_data?.startsWith("news:") ? newsButton(lang, on) : r)) } });
+}
 /** Admin xabardagi tugmani bosdi: holat o‘zgaradi va xabar ostiga natija yoziladi. */
 async function onButton(c: NonNullable<Update["callback_query"]>) {
   const t = translator("uz");
@@ -41,11 +50,13 @@ export const POST = (req: Request) =>
     const got = Buffer.from(req.headers.get("x-telegram-bot-api-secret-token") ?? ""), want = Buffer.from(token ? webhookSecret(token) : "");
     if (!token || got.length !== want.length || !crypto.timingSafeEqual(got, want)) return new Response(null, { status: 401 });
     const u = (await req.json()) as Update;
+    if (u.callback_query?.data === "news:on" || u.callback_query?.data === "news:off") return void (await onNews(u.callback_query));
     if (u.callback_query) return void (await onButton(u.callback_query));
     const msg = u.message;
     if (!msg?.from || msg.chat.type !== "private") return;
     // Baza vaqtincha ishlamasa ham bot javob beraveradi.
     const user = await upsertUser(msg.from).catch((e) => { console.error("upsert", e.message); return null; });
+    if (user) await q("update users set blocked=false where id=$1 and blocked", [user.id]); // botga qaytdi
     const t = translator(user?.lang ?? toLang(msg.from.language_code)), chat_id = msg.chat.id;
 
     // Bir martalik egalik havolasi: Vercel’da kodning faqat xeshi turadi, admin paydo bo‘lgach ishlamaydi.

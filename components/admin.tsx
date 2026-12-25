@@ -136,6 +136,38 @@ export function Promos() {
   </>;
 }
 
+type Sent = { id: string; text_uz: string; image: string; status: "sending" | "done" | "stopped"; created_at: string; total: number; sent: number; failed: number };
+const emptyNews = () => ({ key: crypto.randomUUID(), text_uz: "", text_ru: "", image: "", cat: "" });
+export function Broadcasts() {
+  const { t, menu, toast } = useStore(), { run, busy } = useRun(), { data, error, reload } = useApi<{ audience: number; list: Sent[] }>("admin/broadcasts");
+  const [m, setM] = useState(emptyNews), set = (x: Partial<typeof m>) => setM((v) => ({ ...v, ...x }));
+  const active = !!data?.list.some((b) => b.status === "sending");
+  useEffect(() => { if (!active) return; const i = setInterval(reload, 3000); return () => clearInterval(i); }, [active, reload]);
+  if (!data) return <Load error={error} reload={reload} />;
+  const post = (body: object) => run(async () => { try { await api("admin/broadcasts", "POST", body); return true; } finally { reload(); } });
+  const send = async () => { if ((await ask(t("adm.news.ask", { n: data.audience }))) && (await post({ ...m, test: false }))) { setM(emptyNews()); toast(t("adm.news.started")); } };
+  return <>
+    <form className="stack" onSubmit={(e) => { e.preventDefault(); send(); }}>
+      {m.image && <div className="sheet-photo"><Photo src={m.image} /></div>}
+      <PhotoButton label={t("adm.changePhoto")} onDone={(image) => set({ image })} />
+      {m.image && <button type="button" className="link danger" onClick={() => set({ image: "" })}>{t("adm.news.noPhoto")}</button>}
+      <Field area required label={t("adm.news.text")} maxLength={900} value={m.text_uz} onChange={(e) => set({ text_uz: e.target.value })} />
+      <Field area label={t("adm.news.textRu")} hint={t("adm.news.ruHint")} maxLength={900} value={m.text_ru} onChange={(e) => set({ text_ru: e.target.value })} />
+      <label className="field"><span>{t("adm.news.cat")}</span><select value={m.cat} onChange={(e) => set({ cat: e.target.value })}><option value="">{t("adm.news.allMenu")}</option>{menu!.categories.map((k) => <option key={k.id} value={k.slug}>{k.name_uz}</option>)}</select></label>
+      <button type="button" className="btn ghost wide" disabled={busy || !m.text_uz.trim()} onClick={async () => { if (await post({ ...m, test: true })) toast(t("adm.news.tested")); }}>{t("adm.news.test")}</button>
+      <button className="btn wide" disabled={busy || active || !m.text_uz.trim() || !data.audience}>{t("adm.news.send")}</button>
+      <p className="muted"><b>{t("adm.news.audience", { n: data.audience })}.</b> {t("adm.news.hint")}</p>
+    </form>
+    {data.list.length > 0 && <section><h2>{t("adm.news.past")}</h2>{data.list.map((b) => <article key={b.id} className="panel ticket">
+      <header><b>{t(`adm.news.${b.status}`)}</b><small>{formatStamp(b.created_at)}</small></header>
+      <p className="clip">{b.text_uz}</p>
+      <progress max={b.total || 1} value={b.sent + b.failed} aria-label={t("adm.news.count", { sent: b.sent, total: b.total })} hidden={b.status !== "sending"} />
+      <p className="muted">{t("adm.news.count", { sent: b.sent, total: b.total })}{b.failed > 0 && `, ${t("adm.news.failed", { n: b.failed })}`}</p>
+      {b.status === "sending" && <button className="link danger" disabled={busy} onClick={async () => { if (await ask(t("adm.news.stopAsk"))) post({ stop: b.id }); }}>{t("adm.news.stop")}</button>}
+    </article>)}</section>}
+  </>;
+}
+
 type Client = { id: string; first_name: string; last_name: string; username: string | null; phone: string; points: number; is_admin: boolean; orders: number; spent: number };
 export function Clients() {
   const { t, me } = useStore(), { data, error, reload } = useApi<Client[]>("admin/clients"), { save, busy } = useSave("admins", reload);

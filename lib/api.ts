@@ -9,7 +9,7 @@ export class ApiError extends Error {
   constructor(public status: number, public key: TextKey) { super(key); }
 }
 export const notFound = () => new ApiError(404, "error.notFound");
-export type User = { id: number; first_name: string; lang: Lang; phone: string; address: string; points: number; is_admin: boolean };
+export type User = { id: number; first_name: string; lang: Lang; phone: string; address: string; points: number; is_admin: boolean; news: boolean };
 
 export async function respond(fn: () => Promise<unknown>) {
   try {

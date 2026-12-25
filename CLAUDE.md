@@ -9,6 +9,7 @@ Lé FAZO Bakery & Cafe uchun Telegram bot + Mini App: menyu va buyurtma, tortga 
 - Narx hisobi faqat `lib/pricing.ts` da: savat ham, server ham shuni ishlatadi. Mijoz ko‘rgan summa serverniki bilan mos kelmasa, buyurtma rad etiladi.
 - Buyurtma holati faqat `moveOrder` (`lib/orders.ts`) orqali o‘zgaradi: ball qo‘shish va qaytarish shu yerda.
 - `lib/menu.json` bazaga faqat birinchi deployda yoziladi, keyin menyuni admin panelda boshqaradi.
+- Xabar yuborish: `lib/broadcast.ts`. Bitta jarayon soniyasiga 20 tadan yuboradi, mijoz yuborishdan oldin belgilanadi (ikki marta bormasin). 4 daqiqada tugamasa, ochiq panel (`GET /api/admin/broadcasts`) davom ettiradi.
 - Deploydan keyin eski buyurtmalar buzilmasligi uchun `lib/schema.sql` ga faqat `alter table ... if not exists` qo‘shiladi.
 
 ## Tekshirish

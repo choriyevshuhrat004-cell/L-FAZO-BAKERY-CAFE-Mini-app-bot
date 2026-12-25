@@ -87,3 +87,23 @@ create index if not exists requests_user_idx on requests(user_id, created_at des
 create table if not exists settings (key text primary key, value jsonb not null);
 create table if not exists rate_hits (key text not null, at timestamptz not null default now());
 create index if not exists rate_hits_idx on rate_hits(key, at);
+-- Mijozlarga xabar: news — mijoz roziligi, blocked — botni to‘xtatgan
+alter table users add column if not exists news boolean not null default true;
+alter table users add column if not exists blocked boolean not null default false;
+create table if not exists broadcasts (
+  id uuid primary key default gen_random_uuid(),
+  client_key uuid not null unique,
+  text_uz text not null, text_ru text not null default '',
+  image text not null default '',
+  cat text not null default '',
+  status text not null default 'sending' check (status in ('sending','done','stopped')),
+  lease_until timestamptz, -- shu vaqtgacha bitta jarayon yuboryapti
+  created_at timestamptz not null default now()
+);
+create table if not exists broadcast_to (
+  broadcast_id uuid not null references broadcasts(id) on delete cascade,
+  user_id bigint not null references users(id) on delete cascade,
+  state text not null default 'wait' check (state in ('wait','sent','failed')),
+  primary key (broadcast_id, user_id)
+);
+create index if not exists broadcast_wait_idx on broadcast_to(broadcast_id) where state='wait';

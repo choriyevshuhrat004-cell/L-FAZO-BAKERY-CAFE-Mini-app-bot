@@ -1,15 +1,17 @@
 "use client";
 import Link from "next/link";
+import { useState } from "react";
 import { formatDay, formatStamp } from "@/lib/format";
 import { statusLabel } from "@/lib/status";
 import type { Order, Req } from "@/lib/types";
-import { openUrl } from "@/components/client";
-import { useApi, useStore } from "@/components/store";
+import { api, openUrl } from "@/components/client";
+import { useApi, useRun, useStore } from "@/components/store";
 import { Tilt } from "@/components/fx";
 import { GuestNote, Icon, Load, useSum } from "@/components/ui";
 
 export default function Profile() {
   const { t, lang, setLang, me, menu } = useStore(), s = menu!.settings, sum = useSum();
+  const [news, setNews] = useState(me?.news ?? true), { run, busy } = useRun();
   const h = useApi<{ orders: Order[]; requests: Req[] }>(me ? "orders" : null), address = lang === "ru" && s.addressRu ? s.addressRu : s.addressUz;
   return (
     <div className="stack">
@@ -27,6 +29,7 @@ export default function Profile() {
         {s.instagram && <button onClick={() => openUrl(`https://instagram.com/${s.instagram}`)}><Icon name="camera" />@{s.instagram}</button>}
         {s.mapUrl && <button onClick={() => openUrl(s.mapUrl)}><Icon name="pin" />{t("profile.map")}</button>}
       </div></section>
+      {me && <label className="switch"><span>{t("profile.news")}</span><input type="checkbox" role="switch" checked={news} disabled={busy} onChange={(e) => { const on = e.target.checked; setNews(on); run(async () => { try { await api("me", "PATCH", { news: on }); } catch (x) { setNews(!on); throw x; } }); }} /></label>}
       <fieldset className="choice"><legend>{t("profile.lang")}</legend><div>{(["uz", "ru"] as const).map((l) => <button key={l} lang={l} aria-pressed={lang === l} onClick={() => setLang(l)}>{{ uz: "O‘zbekcha", ru: "Русский" }[l]}</button>)}</div></fieldset>
     </div>
   );

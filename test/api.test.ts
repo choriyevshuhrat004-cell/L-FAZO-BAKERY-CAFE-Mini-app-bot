@@ -9,6 +9,8 @@ import { webhookSecret } from "@/lib/telegram";
 import { sign } from "./sign";
 const TOKEN = "123:test", DB = process.env.TEST_DATABASE_URL;
 const ali = { id: 501, first_name: "Ali" }, ivan = { id: 502, first_name: "Ivan", language_code: "ru" }, boss = { id: 999, first_name: "Admin" };
+vi.mock("next/server", async (load) => ({ ...(await load<object>()), after: (fn: () => Promise<void>) => { jobs.push(fn); } })); // orqa fon ishini test o‘zi yurgizadi
+const jobs: (() => Promise<void>)[] = [], replies: Record<string, object[]> = {};
 const sent: { method: string; body: any }[] = [];
 const call = async (route: any, method: string, { user, body, params = {}, headers = {}, url = "http://x/api" }: any = {}) => {
   const r: Response = await route[method](new Request(url, { method, headers: { ...(user ? { authorization: `tma ${sign(user, TOKEN)}` } : {}), ...headers }, body: body ? JSON.stringify(body) : undefined }), { params: Promise.resolve(params) });
@@ -26,8 +28,8 @@ describe.skipIf(!DB)("API", async () => {
     Object.assign(process.env, { DATABASE_URL: DB, TELEGRAM_BOT_TOKEN: TOKEN, ADMIN_TELEGRAM_IDS: "999", APP_URL: "https://test.uz" });
     execFileSync("node", ["scripts/setup.mjs"], { env: process.env });
     execFileSync("node", ["scripts/setup.mjs"], { env: process.env }); // ikkinchi marta menyu ikkilanmaydi
-    vi.stubGlobal("fetch", vi.fn(async (u: string, o: any) => { sent.push({ method: u.split("/").pop()!, body: JSON.parse(o.body) }); return Response.json({ ok: true, result: { username: "test_bot" } }); }));
-    await q("truncate orders, requests, users, rate_hits cascade"); await q("delete from settings where key='main'");
+    vi.stubGlobal("fetch", vi.fn(async (u: string, o: any) => { const body = JSON.parse(o.body); sent.push({ method: u.split("/").pop()!, body }); const bad = replies[body.chat_id]?.shift(); if (bad) return Response.json({ ok: false, ...bad }); return Response.json({ ok: true, result: { username: "test_bot" } }); }));
+    await q("truncate orders, requests, users, rate_hits, broadcasts cascade"); await q("delete from settings where key='main'");
     const m = (await call(menuR, "GET")).json;
     expect(m.products).toHaveLength(99);
     sirniki = m.products.find((p: any) => p.name_uz === "Sirniki"); latte = m.products.find((p: any) => p.name_uz === "Latte");
@@ -118,6 +120,34 @@ describe.skipIf(!DB)("API", async () => {
     expect((await give(boss, 502, true)).status).toBe(200); expect(sent.at(-1)!.body.chat_id).toBe(502);
     expect((await call(admin_, "GET", { user: ivan, params: { section: "orders" } })).status).toBe(200);
     await give(boss, 502, false); expect((await call(admin_, "GET", { user: ivan, params: { section: "orders" } })).status).toBe(403);
+  });
+  it("xabar yuborish: til, rad etgan, bloklagan, tezlik chegarasi va takror", async () => {
+    const news = await import("@/app/api/admin/broadcasts/route"), { runBroadcast } = await import("@/lib/broadcast");
+    const say = (user: object, x: object = {}) => call(news, "POST", { user, body: { key: crypto.randomUUID(), test: false, text_uz: "Medovik −20%", text_ru: "Медовик −20%", image: "", cat: "tort", ...x } });
+    const tap = (user: object, data: string) => call(hook, "POST", { headers: { "x-telegram-bot-api-secret-token": webhookSecret(TOKEN) }, body: { callback_query: { id: "1", from: user, data, message: { message_id: 5, chat: { id: 1, type: "private" }, reply_markup: { inline_keyboard: [[{ text: "x", callback_data: "news:off" }]] } } } } });
+    await q("delete from users where id not in (select user_id from orders union select user_id from requests) and id not in (501,502,999)");
+    await q("update users set news=true, blocked=false"); for (const id of [601, 602, 603]) await q("insert into users(id, first_name) values ($1,'x')", [id]);
+    expect((await say(ali)).status).toBe(403);
+    expect((await say(boss, { image: "https://evil.example/a.jpg" })).status).toBe(400);
+    expect((await say(boss, { test: true })).status).toBe(200); expect(sent.map((s) => s.body.chat_id)).toEqual([999, 999]);
+    expect((await tap({ id: 601, first_name: "x" }, "news:off")).status).toBe(200); expect((await one("select news from users where id=601"))!.news).toBe(false);
+    expect(sent.at(-1)!.body.reply_markup.inline_keyboard[0][0].callback_data).toBe("news:on");
+    replies[602] = [{ error_code: 403, description: "blocked" }]; replies[603] = [{ error_code: 429, parameters: { retry_after: 1 } }];
+    sent.length = 0; jobs.length = 0;
+    const key = crypto.randomUUID(), [a, b] = await Promise.all([say(boss, { key }), say(boss, { key })]);
+    expect(a.json.id).toBe(b.json.id); expect((await say(boss)).json.error).toBe("error.newsBusy");
+    const total = (await one<{ n: number }>("select count(*)::int n from broadcast_to where broadcast_id=$1", [a.json.id]))!.n;
+    await Promise.all(jobs.splice(0).map((j) => j())); // ikki jarayondan faqat biri yuboradi
+    const to = sent.filter((s) => s.method === "sendMessage").map((s) => Number(s.body.chat_id));
+    expect(to).not.toContain(601); expect(to.filter((x) => x === 603)).toHaveLength(2); expect(to.filter((x) => x === 501)).toHaveLength(1); expect(to).toHaveLength(total + 1);
+    expect(sent.find((s) => Number(s.body.chat_id) === 502)!.body.text).toBe("Медовик −20%");
+    const seen = (await call(news, "GET", { user: boss })).json;
+    expect(seen.list[0]).toMatchObject({ status: "done", total, sent: total - 1, failed: 1 }); expect(seen.audience).toBe(total - 1);
+    const c = (await say(boss)).json.id; jobs.length = 0; sent.length = 0;
+    await call(news, "POST", { user: boss, body: { stop: c } }); await runBroadcast(c); expect(sent).toHaveLength(0);
+    const d = (await say(boss)).json.id; jobs.length = 0; await runBroadcast(d, 0); // vaqt tugadi: panel davom ettiradi
+    await call(news, "GET", { user: boss }); expect(jobs).toHaveLength(1); await jobs[0]();
+    expect((await one("select status from broadcasts where id=$1", [d]))!.status).toBe("done");
   });
   it("bot: maxfiy kalit, salom va egalik havolasi", async () => {
     const msg = (from: any, text: string, key = webhookSecret(TOKEN)) => call(hook, "POST", { headers: { "x-telegram-bot-api-secret-token": key }, body: { message: { message_id: 1, chat: { id: from.id, type: "private" }, from, text } } });

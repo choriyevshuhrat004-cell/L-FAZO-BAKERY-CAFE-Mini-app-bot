@@ -37,9 +37,11 @@ export function adminIds() {
   return (process.env.ADMIN_TELEGRAM_IDS ?? "").split(",").map((s) => s.trim()).filter(Boolean);
 }
 
-export async function tg<T = unknown>(method: string, body: Record<string, unknown> | FormData, timeout = 8000): Promise<T | null> {
-  const token = process.env.TELEGRAM_BOT_TOKEN;
-  if (!token) return null;
+export type TgResult<T = unknown> = { ok: boolean; result: T | null; code: number; retry: number };
+/** code: Telegram xato kodi (0 — javob kelmadi); retry: necha soniyadan keyin qayta urinish mumkin. */
+export async function tgCall<T = unknown>(method: string, body: Record<string, unknown> | FormData, timeout = 8000): Promise<TgResult<T>> {
+  const token = process.env.TELEGRAM_BOT_TOKEN, none = { ok: false, result: null, code: 0, retry: 0 };
+  if (!token) return none;
   try {
     const form = body instanceof FormData;
     const r = await fetch(`https://api.telegram.org/bot${token}/${method}`, {
@@ -49,13 +51,15 @@ export async function tg<T = unknown>(method: string, body: Record<string, unkno
       signal: AbortSignal.timeout(timeout),
     });
     const j = await r.json();
-    if (!j.ok) console.error("telegram", method, j.description);
-    return j.ok ? (j.result as T) : null;
+    if (j.ok) return { ok: true, result: j.result as T, code: 200, retry: 0 };
+    console.error("telegram", method, j.description);
+    return { ...none, code: j.error_code ?? 0, retry: j.parameters?.retry_after ?? 0 };
   } catch (e) {
     console.error("telegram", method, (e as Error).name);
-    return null;
+    return none;
   }
 }
+export const tg = async <T = unknown>(method: string, body: Record<string, unknown> | FormData, timeout?: number) => (await tgCall<T>(method, body, timeout)).result;
 
 let username: string | null = null;
 export async function botUsername() {

@@ -107,3 +107,5 @@ create table if not exists broadcast_to (
   primary key (broadcast_id, user_id)
 );
 create index if not exists broadcast_wait_idx on broadcast_to(broadcast_id) where state='wait';
+-- Ovozli salom har mijozga bir marta yuboriladi
+alter table users add column if not exists greeted boolean not null default false;

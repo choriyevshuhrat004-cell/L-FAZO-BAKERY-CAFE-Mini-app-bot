@@ -5,6 +5,8 @@ type WebApp = {
   ready(): void; expand(): void; isVersionAtLeast(v: string): boolean;
   setHeaderColor(c: string): void; setBackgroundColor(c: string): void; setBottomBarColor?(c: string): void; disableVerticalSwipes?(): void;
   openLink(url: string): void; openTelegramLink(url: string): void; showConfirm(m: string, cb: (ok: boolean) => void): void;
+  onEvent(e: string, cb: () => void): void; offEvent(e: string, cb: () => void): void;
+  DeviceOrientation?: { beta: number | null; gamma: number | null; start(p: { refresh_rate: number }): void; stop(): void };
   BackButton: { show(): void; hide(): void; onClick(cb: () => void): void; offClick(cb: () => void): void };
   HapticFeedback: { notificationOccurred(s: string): void; selectionChanged(): void };
 };

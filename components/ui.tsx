@@ -5,6 +5,7 @@ import { pick, type TextKey } from "@/lib/i18n";
 import { salePrice } from "@/lib/pricing";
 import type { Product } from "@/lib/types";
 import { openUrl, uploadPhoto } from "./client";
+import { flyToCart, Tilt } from "./fx";
 import { useRun, useStore, useT } from "./store";
 
 const PATHS: Record<string, ReactNode> = {
@@ -116,13 +117,13 @@ export function ProductSheet({ p, onClose }: { p: Product; onClose: () => void }
   const name = pick(p, lang, "name"), desc = pick(p, lang, "desc"), v = p.variants[variant], price = salePrice(v.price, p.sale);
   return (
     <Sheet title={name} onClose={onClose}>
-      {p.image && <div className="sheet-photo"><Photo src={p.image} alt={name} /></div>}
+      {p.image && <Tilt className="sheet-photo"><Photo src={p.image} alt={name} /><span className="shine" /></Tilt>}
       <h2>{name}</h2>
       {desc && <p className="muted">{desc}</p>}
       {p.variants.length > 1 && <Choice label={t("menu.choose")} value={variant} onChange={setVariant} options={p.variants.map((x, i) => ({ v: i, text: pick(x, lang), sub: sum(salePrice(x.price, p.sale)) }))} />}
       <div className="buy"><Stepper label={name} value={qty} min={1} onChange={(by) => setQty((q) => q + by)} />
         <span className="buy-sum">{p.sale > 0 && <s>{sum(v.price * qty)}</s>}<strong>{sum(price * qty)}</strong></span></div>
-      <button className="btn wide" onClick={() => { add(p.id, variant, qty); toast(t("menu.added")); onClose(); }}>{t("menu.add")}</button>
+      <button className="btn wide" onClick={(e) => { flyToCart(e.currentTarget.closest("dialog")?.querySelector(".sheet-photo img")); add(p.id, variant, qty); toast(t("menu.added")); onClose(); }}>{t("menu.add")}</button>
     </Sheet>
   );
 }

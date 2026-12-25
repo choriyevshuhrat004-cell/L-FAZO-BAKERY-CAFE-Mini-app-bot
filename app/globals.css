@@ -21,7 +21,7 @@ button,a,label{-webkit-tap-highlight-color:transparent;touch-action:manipulation
 .file{position:relative;cursor:pointer}.file input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.file:focus-within{outline:2px solid var(--deep);outline-offset:2px}
 
 .brand{padding:10px 0 0}.brand img{width:232px;height:auto;margin:0 auto}
-.hero{position:relative;padding-bottom:26px}.hero>img{width:100%;height:auto;aspect-ratio:1/1.02;object-fit:cover;object-position:50% 60%;border:8px solid var(--white);border-radius:38px}
+.hero .tilt-in{position:relative;padding-bottom:26px}.hero-photo{border:8px solid var(--white);border-radius:38px;overflow:hidden;background:var(--white);aspect-ratio:1/1.02}.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 60%;border-radius:30px}
 .hero p{position:absolute;top:24px;right:24px;background:var(--white);padding:7px 14px;border-radius:18px;font-size:14px;font-weight:600;color:var(--deep)}
 .hero-tab{position:absolute;bottom:0;left:50%;translate:-50%;width:76%;background:var(--white);padding:8px;border-radius:36px}.hero-tab .btn{width:100%;min-height:54px;border-radius:28px;font-size:17px}
 .head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}.head a{color:var(--deep);font-weight:600;padding:8px 0}
@@ -47,7 +47,7 @@ button,a,label{-webkit-tap-highlight-color:transparent;touch-action:manipulation
 
 .sheet{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;max-height:92dvh;background:var(--cream);border-radius:28px 28px 0 0;color:var(--ink);overflow:auto;overscroll-behavior:contain}.sheet::backdrop{background:#2b1f1899}
 .sheet-body{position:relative;padding:18px 16px calc(18px + var(--safe));display:flex;flex-direction:column;gap:14px}.sheet .close{position:sticky;top:12px;margin:0 0 -58px auto;z-index:2}.sheet h2{padding-right:54px}
-.sheet-photo img{width:100%;aspect-ratio:1.15;object-fit:cover;border:6px solid var(--white);border-radius:26px;background:var(--white)}.sheet-photo+h2{padding:0}
+.sheet-photo img{width:100%;aspect-ratio:1.15;object-fit:cover;border:6px solid var(--white);border-radius:26px;background:var(--white)}.sheet .sheet-photo+h2{padding:0}
 @media (prefers-reduced-motion:no-preference){.sheet[open]{animation:up .24s cubic-bezier(.2,.8,.3,1)}@keyframes up{from{transform:translateY(60px);opacity:0}}}
 .buy{display:flex;justify-content:space-between;align-items:center}.buy-sum{text-align:right}.buy-sum s{display:block;color:var(--soft);font-size:14px}.buy-sum strong{font-size:22px}
 .stepper{display:flex;align-items:center;gap:4px;flex:none}.stepper b{min-width:26px;text-align:center;font-variant-numeric:tabular-nums}
@@ -78,3 +78,26 @@ input[role=switch]{appearance:none;width:50px;height:30px;border-radius:15px;bac
 .seg{display:grid;grid-template-columns:1fr 1fr;background:var(--milk);border-radius:22px;padding:4px}.seg button{min-height:40px;border-radius:20px;text-align:center;font-weight:500}.seg [aria-pressed=true]{background:var(--ink);color:var(--milk)}
 .cat-row{display:flex;justify-content:space-between;align-items:center;min-height:44px}.variants{display:grid;gap:12px}.variants>div{display:grid;gap:10px;padding:12px;border-radius:16px;background:var(--milk)}
 .when{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)}
+
+/* 3D effektlar */
+.tilt{perspective:900px;--tx:0;--ty:0}.tilt-in{transform:rotateY(calc(var(--tx)*9deg)) rotateX(calc(var(--ty)*-9deg));transform-style:preserve-3d;transition:transform .18s ease-out}
+.hero-photo img{transform:scale(1.1) translate(calc(var(--tx)*-3.5%),calc(var(--ty)*-3.5%));transition:transform .18s ease-out}
+.hero p{transform:translateZ(46px)}.hero-tab{transform:translateZ(34px)}
+.wallet{transform-style:preserve-3d}.wallet strong{transform:translateZ(44px)}.wallet>span{transform:translateZ(22px)}
+.sheet-photo .tilt-in{position:relative}.shine{position:absolute;inset:6px;border-radius:20px;pointer-events:none;overflow:hidden}.shine::after{content:"";position:absolute;inset:-60%;background:radial-gradient(closest-side,#fff6,#fff0);transform:translate(calc(var(--tx)*35%),calc(var(--ty)*35%))}
+.fly{position:fixed;z-index:60;object-fit:cover;border:5px solid #fff;border-radius:26px;pointer-events:none;will-change:transform}
+.flat .shine{display:none}
+@media (prefers-reduced-motion:no-preference){
+ html:not(.flat) .card .frame{transition:transform .16s ease-out}
+ html:not(.flat) .card:active .frame{transform:perspective(600px) rotateX(12deg) rotateY(-8deg) scale(.95)}
+ html:not(.flat) .sheet[open] .sheet-photo{animation:open3d .55s .05s cubic-bezier(.2,.9,.3,1.15) backwards}
+ html:not(.flat) .hero .tilt{animation:enter3d .8s cubic-bezier(.2,.8,.2,1) backwards}
+ @supports (animation-timeline:view()){
+  html:not(.flat) .grid .card,html:not(.flat) .news a{animation:rise3d linear both;animation-timeline:view();animation-range:entry 0% entry 75%}
+  html:not(.flat) .rail .card{animation:wheel3d linear both;animation-timeline:view(inline)}
+ }
+}
+@keyframes open3d{from{transform:perspective(900px) rotateX(-55deg) translateY(40px) scale(.8);opacity:0}}
+@keyframes enter3d{from{transform:perspective(900px) rotateX(24deg) translateY(30px) scale(.92);opacity:0}}
+@keyframes rise3d{from{transform:perspective(700px) rotateX(-28deg) translateY(36px) scale(.9)}to{transform:none}}
+@keyframes wheel3d{0%{transform:perspective(600px) rotateY(-38deg) scale(.88)}30%,70%{transform:none}100%{transform:perspective(600px) rotateY(38deg) scale(.88)}}

@@ -5,6 +5,7 @@ import { pick } from "@/lib/i18n";
 import { statusLabel } from "@/lib/status";
 import type { Order, Product, Req } from "@/lib/types";
 import { useApi, useStore } from "@/components/store";
+import { Tilt } from "@/components/fx";
 import { Icon, ProductCard, ProductSheet } from "@/components/ui";
 
 export default function Home() {
@@ -17,9 +18,11 @@ export default function Home() {
     <>
       <header className="brand"><img src="/logo.png" width="659" height="191" alt={t("app.name")} /></header>
       <section className="hero">
-        <img src="/hero.webp" width="1024" height="1000" alt="" />
-        <p>{t(s.open ? "home.open" : "home.closed")}</p>
-        <div className="hero-tab"><Link className="btn" href="/menu">{t("home.order")}</Link></div>
+        <Tilt>
+          <div className="hero-photo"><img src="/hero.webp" width="1024" height="1000" alt="" /></div>
+          <p>{t(s.open ? "home.open" : "home.closed")}</p>
+          <div className="hero-tab"><Link className="btn" href="/menu">{t("home.order")}</Link></div>
+        </Tilt>
       </section>
       {active.map((o) => <Link key={o.id} className="track" href={`/orders/${o.id}`}><span><b>{t("home.active", { n: o.number })}</b>{t(statusLabel(o))}</span><Icon name="chevron" /></Link>)}
       {s.coffeeDeal && <Link className="deal" href="/menu?c=sendvich">{t("deal.coffee")}</Link>}

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
 import { webApp } from "./client";
+import { useMotion } from "./fx";
 import { StoreProvider, useStore } from "./store";
 import { Icon, Load } from "./ui";
 
@@ -19,6 +20,7 @@ function Frame({ children }: { children: ReactNode }) {
     w.BackButton.show(); w.BackButton.onClick(back);
     return () => w.BackButton.offClick(back);
   }, [root, router]);
+  useMotion(menu?.settings.effects ?? true);
   useEffect(() => { window.scrollTo(0, 0); }, [path]);
   return (
     <>

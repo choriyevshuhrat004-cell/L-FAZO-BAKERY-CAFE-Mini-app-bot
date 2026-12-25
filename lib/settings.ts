@@ -12,14 +12,14 @@ export const settingsSchema = z.object({
   deliveryFee: sum.nullable(), freeFrom: sum.nullable(), minOrder: sum,
   cardNumber: z.string().trim().regex(/^[\d ]*$/).max(24), cardOwner: z.string().trim().max(60),
   cashback: z.number().int().min(0).max(50), maxPoints: z.number().int().min(0).max(100),
-  coffeeDeal: z.boolean(),
+  coffeeDeal: z.boolean(), effects: z.boolean().default(true),
   cakeDays: z.number().int().min(0).max(30),
 });
 export type Settings = z.infer<typeof settingsSchema>;
 export const DEFAULTS: Settings = {
   phone: "+998 95 722 55 22", instagram: "lefazo_uz", addressUz: "", addressRu: "", mapUrl: "",
   open: true, deliveryFee: null, freeFrom: null, minOrder: 0, cardNumber: "", cardOwner: "",
-  cashback: 3, maxPoints: 30, coffeeDeal: false, cakeDays: 2,
+  cashback: 3, maxPoints: 30, coffeeDeal: false, effects: true, cakeDays: 2,
 };
 export async function getSettings(): Promise<Settings> {
   if (!hasDb()) return DEFAULTS;

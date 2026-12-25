@@ -5,6 +5,7 @@ import { statusLabel } from "@/lib/status";
 import type { Order, Req } from "@/lib/types";
 import { openUrl } from "@/components/client";
 import { useApi, useStore } from "@/components/store";
+import { Tilt } from "@/components/fx";
 import { GuestNote, Icon, Load, useSum } from "@/components/ui";
 
 export default function Profile() {
@@ -13,7 +14,7 @@ export default function Profile() {
   return (
     <div className="stack">
       {me ? <>
-        <section className="wallet"><span>{t("profile.points")}</span><strong>{me.points.toLocaleString("ru-RU")}</strong><p>{t("profile.pointsText", { n: s.maxPoints })}</p></section>
+        <Tilt><section className="wallet"><span>{t("profile.points")}</span><strong>{me.points.toLocaleString("ru-RU")}</strong><p>{t("profile.pointsText", { n: s.maxPoints })}</p></section></Tilt>
         {me.is_admin && <Link className="btn wide" href="/admin">{t("profile.admin")}</Link>}
         <section><h2>{t("profile.orders")}</h2>
           {!h.data ? <Load error={h.error} reload={h.reload} /> : h.data.orders.length ? <ul className="history">{h.data.orders.map((o) => <li key={o.id}><Link href={`/orders/${o.id}`}><span><b>№{o.number}</b><small>{formatStamp(o.created_at, lang)}</small></span><span><b>{sum(o.total)}</b><small>{t(statusLabel(o))}</small></span></Link></li>)}</ul> : <p className="muted">{t("profile.none")}</p>}

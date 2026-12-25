@@ -162,6 +162,7 @@ export function SettingsForm() {
       <Field label={t("set.card")} hint={t("set.cardHint")} inputMode="numeric" value={s.cardNumber} maxLength={24} onChange={(e) => set({ cardNumber: e.target.value.replace(/[^\d ]/g, "") })} /><Field label={t("set.cardOwner")} value={s.cardOwner} maxLength={60} onChange={(e) => set({ cardOwner: e.target.value })} />
       {small("cashback", t("set.cashback"), 50)}{small("maxPoints", t("set.maxPoints"), 100)}{small("cakeDays", t("set.cakeDays"), 30)}
       <Check label={t("set.coffee")} checked={s.coffeeDeal} onChange={(coffeeDeal) => set({ coffeeDeal })} />
+      <Check label={t("set.effects")} checked={s.effects} onChange={(effects) => set({ effects })} />
       <button className="btn wide" disabled={busy}>{t("common.save")}</button>
     </form>
   );

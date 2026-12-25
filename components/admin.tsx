@@ -136,10 +136,15 @@ export function Promos() {
   </>;
 }
 
+type Client = { id: string; first_name: string; last_name: string; username: string | null; phone: string; points: number; is_admin: boolean; orders: number; spent: number };
 export function Clients() {
-  const t = useT(), { data, error, reload } = useApi<{ id: string; first_name: string; last_name: string; username: string | null; phone: string; points: number; orders: number; spent: number }[]>("admin/clients");
+  const { t, me } = useStore(), { data, error, reload } = useApi<Client[]>("admin/clients"), { save, busy } = useSave("admins", reload);
   if (!data) return <Load error={error} reload={reload} />;
-  return <ul className="history">{data.map((u) => <li key={u.id}><div><span><b>{u.first_name} {u.last_name}</b><small>{u.phone ? <a href={`tel:${u.phone}`}>{u.phone}</a> : u.username ? `@${u.username}` : ""}</small></span><span><b>{formatSum(u.spent)}</b><small>{t("adm.clientRow", { orders: u.orders, points: u.points })}</small></span></div></li>)}</ul>;
+  return <ul className="history">{data.map((u) => {
+    const name = `${u.first_name} ${u.last_name}`.trim() || u.id;
+    return <li key={u.id}><div><span><b>{name}</b><small>{[u.username && `@${u.username}`, u.phone].filter(Boolean).join(", ")}</small></span><span><b>{formatSum(u.spent)}</b><small>{t("adm.clientRow", { orders: u.orders, points: u.points })}</small></span></div>
+      <label className="switch"><span>{t("adm.makeAdmin")}</span><input type="checkbox" role="switch" checked={u.is_admin} disabled={busy || String(me!.id) === u.id} onChange={async () => { if (await ask(t(u.is_admin ? "adm.dropAdminAsk" : "adm.makeAdminAsk", { name }))) save({ id: u.id, admin: !u.is_admin }); }} /></label></li>;
+  })}</ul>;
 }
 
 export function SettingsForm() {

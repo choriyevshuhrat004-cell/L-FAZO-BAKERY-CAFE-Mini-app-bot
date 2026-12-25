@@ -16,6 +16,7 @@ const call = async (route: any, method: string, { user, body, params = {}, heade
 };
 describe.skipIf(!DB)("API", async () => {
   const [menuR, me, orders, order, requests, admin, hook] = await Promise.all([import("@/app/api/menu/route"), import("@/app/api/me/route"), import("@/app/api/orders/route"), import("@/app/api/orders/[id]/route"), import("@/app/api/requests/route"), import("@/app/api/admin/[section]/route"), import("@/app/api/telegram/route")]);
+  const admin_ = admin;
   let sirniki: any, latte: any;
   const set = (x: object) => call(admin, "POST", { user: boss, params: { section: "settings" }, body: { ...DEFAULTS, ...x } });
   const make = (user: object, x: object = {}) => call(orders, "POST", { user, body: { key: crypto.randomUUID(), items: [{ id: sirniki.id, variant: 0, qty: 2 }], kind: "pickup", name: "Ali", phone: "901234567", pay: "cash", total: 98000, ...x } });
@@ -109,6 +110,14 @@ describe.skipIf(!DB)("API", async () => {
     expect((await save({ variants: [{ uz: "", ru: "", price: 1000 }, { uz: "a", ru: "b", price: 2000 }] })).status).toBe(400);
     expect((await save({ sale: 10 })).status).toBe(200); expect((await save({})).status).toBe(200);
     for (const section of ["orders", "requests", "menu", "promos", "clients", "settings"]) for (const old of ["", "?old=1"]) expect((await call(admin, "GET", { user: boss, params: { section }, url: `http://x/api${old}` })).status, section).toBe(200);
+  });
+  it("admin huquqini faqat admin beradi va o‘zinikini ololmaydi", async () => {
+    const give = (user: object, id: number, admin: boolean) => call(admin_, "POST", { user, params: { section: "admins" }, body: { id, admin } });
+    expect((await give(ivan, 502, true)).status).toBe(403);
+    expect((await give(boss, 999, false)).json.error).toBe("error.self");
+    expect((await give(boss, 502, true)).status).toBe(200); expect(sent.at(-1)!.body.chat_id).toBe(502);
+    expect((await call(admin_, "GET", { user: ivan, params: { section: "orders" } })).status).toBe(200);
+    await give(boss, 502, false); expect((await call(admin_, "GET", { user: ivan, params: { section: "orders" } })).status).toBe(403);
   });
   it("bot: maxfiy kalit, salom va egalik havolasi", async () => {
     const msg = (from: any, text: string, key = webhookSecret(TOKEN)) => call(hook, "POST", { headers: { "x-telegram-bot-api-secret-token": key }, body: { message: { message_id: 1, chat: { id: from.id, type: "private" }, from, text } } });

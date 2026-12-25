@@ -1,10 +1,12 @@
 import { z } from "zod";
-import { authed, notFound } from "@/lib/api";
+import { ApiError, authed, notFound } from "@/lib/api";
 import { one, q } from "@/lib/db";
 import { PRODUCTS } from "@/lib/menu";
-import { moveOrder, moveReq } from "@/lib/orders";
+import { moveOrder, moveReq, openButton } from "@/lib/orders";
 import { reviewReceipt } from "@/lib/payments";
 import { getSettings, settingsSchema } from "@/lib/settings";
+import { translator } from "@/lib/i18n";
+import { tg } from "@/lib/telegram";
 type P = { section: string };
 
 export const GET = authed<P>(async ({ req, params }) => {
@@ -21,8 +23,8 @@ export const GET = authed<P>(async ({ req, params }) => {
       products: await q(`${PRODUCTS} order by p.sort, p.id`),
     };
     case "promos": return q("select * from promos order by id desc");
-    case "clients": return q(`select u.id, u.first_name, u.last_name, u.username, u.phone, u.points, count(o.id) filter (where o.status='done')::int orders, coalesce(sum(o.total) filter (where o.status='done'),0)::int spent
-      from users u left join orders o on o.user_id=u.id group by u.id order by spent desc, u.created_at desc limit 200`);
+    case "clients": return q(`select u.id, u.first_name, u.last_name, u.username, u.phone, u.points, u.is_admin, count(o.id) filter (where o.status='done')::int orders, coalesce(sum(o.total) filter (where o.status='done'),0)::int spent
+      from users u left join orders o on o.user_id=u.id group by u.id order by u.is_admin desc, spent desc, u.created_at desc limit 200`);
     case "settings": return getSettings();
   }
   throw notFound();
@@ -31,7 +33,7 @@ export const GET = authed<P>(async ({ req, params }) => {
 const name = z.string().trim().min(1).max(120), text = z.string().trim().max(400), id = z.number().int().nullable();
 const img = z.string().max(500).refine((s) => !s || s.startsWith("/") || s.startsWith("https://"));
 const uuid = z.uuid(), money = z.number().int().min(0).max(100_000_000);
-export const POST = authed<P>(async ({ req, params }) => {
+export const POST = authed<P>(async ({ req, params, user }) => {
   const body = await req.json();
   switch (params.section) {
     case "orders": {
@@ -45,6 +47,14 @@ export const POST = authed<P>(async ({ req, params }) => {
     case "requests": {
       const b = z.object({ id: uuid, to: z.enum(["accepted", "done", "cancelled"]), price: money.nullable().default(null), reply: text.default("") }).parse(body);
       return moveReq(b.id, b.to, b.price, b.reply);
+    }
+    case "admins": {
+      const b = z.object({ id: z.coerce.number().int(), admin: z.boolean() }).parse(body);
+      if (b.id === user.id) throw new ApiError(400, "error.self"); // kamida bitta admin doim qoladi
+      const r = await one("update users set is_admin=$2 where id=$1 and is_admin<>$2 returning id", [b.id, b.admin]);
+      const t = translator("uz");
+      if (r && b.admin) await tg("sendMessage", { chat_id: b.id, text: t("bot.adminYes"), reply_markup: { inline_keyboard: [openButton(t("adm.title"), "/admin")] } });
+      return;
     }
     case "available": {
       const b = z.object({ id: z.number().int(), available: z.boolean() }).parse(body);

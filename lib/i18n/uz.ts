@@ -40,6 +40,7 @@ export const uz = {
   "error.auth": "Ilovani yopib, botdan qayta oching.", "error.forbidden": "Bu bo‘lim faqat adminlar uchun.", "error.notFound": "Topilmadi.", "error.setup": "Ilova hali to‘liq sozlanmagan.",
   "error.rate": "Juda ko‘p urinish bo‘ldi. Biroz kutib turing.", "error.phone": "Telefon raqamini to‘liq kiriting, masalan 90 123 45 67.", "error.name": "Ismingizni kiriting.", "error.address": "Manzilni kiriting.", "error.time": "Bu vaqt o‘tib ketgan yoki juda yaqin. Boshqasini tanlang.",
   "error.changed": "Menyu yoki narx o‘zgardi. Savatni tekshirib, qayta yuboring.", "error.closed": "Hozir buyurtma olinmayapti.", "error.min": "Buyurtma eng kam summadan oz.", "error.points": "Ballar soni o‘zgardi. Qayta urinib ko‘ring.",
+  "error.self": "O‘zingizning admin huquqingizni olib bo‘lmaydi.",
   "error.file": "Bu rasm ochilmadi. Boshqasini tanlang.", "error.storage": "Rasm yuklash hali ulanmagan.", "error.late": "Holat allaqachon o‘zgargan. Sahifa yangilandi.", "error.location": "Joylashuv aniqlanmadi. Manzilni yozib yuboring.",
   "bot.open": "Menyu", "bot.start": "Menyuni ochish", "bot.short": "Lé Fazo: nonvoyxona va kafe, 24/7", 
   "bot.description": "Kofe, nonushta, desert va yangi non. Buyurtma bering, tortga so‘rov yuboring yoki stol band qiling.",
@@ -61,5 +62,6 @@ export const uz = {
   "adm.titleUz": "Sarlavha (o‘zbekcha)", "adm.titleRu": "Sarlavha (ruscha)", "adm.textUz": "Matn (o‘zbekcha)", "adm.textRu": "Matn (ruscha)", "adm.promoCat": "Bosilganda ochiladigan bo‘lim", "adm.noCat": "Tanlanmagan",
   "set.open": "Buyurtma olinmoqda", "set.phone": "Telefon", "set.instagram": "Instagram nomi", "set.addressUz": "Manzil (o‘zbekcha)", "set.addressRu": "Manzil (ruscha)", "set.map": "Xarita havolasi", "set.fee": "Yetkazish narxi, so‘m", "set.feeHint": "Bo‘sh qoldirsangiz, «operator aytadi» deb chiqadi", "set.free": "Shu summadan bepul yetkaziladi", "set.min": "Yetkazish uchun eng kam buyurtma",
   "set.card": "Karta raqami", "set.cardHint": "Bo‘sh bo‘lsa, kartaga o‘tkazma ko‘rinmaydi", "set.cardOwner": "Karta egasi", "set.cashback": "Buyurtmadan ballga qaytadi, %", "set.maxPoints": "Ball bilan to‘lash mumkin bo‘lgan qismi, %", "set.coffee": "Sendvich olganga kofe 50% chegirma", "set.cakeDays": "Tort kamida necha kun oldin buyurtma qilinadi",
+  "adm.makeAdmin": "Admin huquqi", "adm.makeAdminAsk": "{name} admin bo‘lsinmi? U buyurtmalar, mijozlar, narxlar va sozlamalarni ko‘radi va o‘zgartira oladi.", "adm.dropAdminAsk": "{name} endi admin bo‘lmasinmi?",
   "adm.clientRow": "{orders} ta buyurtma, {points} ball",
 };

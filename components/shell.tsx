@@ -5,6 +5,7 @@ import { useEffect, type ReactNode } from "react";
 import { isWinter, tashkent } from "@/lib/format";
 import { webApp } from "./client";
 import { useMotion } from "./fx";
+import { Greeting } from "./greeting";
 import { useNewYear } from "./newyear";
 import { Snow } from "./snow";
 import { StoreProvider, useStore } from "./store";
@@ -33,6 +34,7 @@ function Frame({ children }: { children: ReactNode }) {
     <>
       {winter && <Snow on={menu!.settings.effects} />}
       <main className={path.startsWith("/admin") ? "page admin" : "page"}>{menu ? children : <Load error={error} reload={reload} />}</main>
+      {menu?.settings.voiceApp && !/^\/(admin|orders)/.test(path) && <Greeting home={root} />}
       <nav className="tabbar" aria-label={t("nav.label")}>
         {NAV.map(([href, icon, key]) => <Link key={href} href={href} aria-current={path === href ? "page" : undefined}><i><Icon name={icon} />{icon === "cart" && n > 0 && <b>{n}</b>}</i><span>{t(key)}</span></Link>)}
       </nav>

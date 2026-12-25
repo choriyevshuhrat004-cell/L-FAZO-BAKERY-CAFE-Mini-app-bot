@@ -101,3 +101,28 @@ input[role=switch]{appearance:none;width:50px;height:30px;border-radius:15px;bac
 @keyframes enter3d{from{transform:perspective(900px) rotateX(24deg) translateY(30px) scale(.92);opacity:0}}
 @keyframes rise3d{from{transform:perspective(700px) rotateX(-28deg) translateY(36px) scale(.9)}to{transform:none}}
 @keyframes wheel3d{0%{transform:perspective(600px) rotateY(-38deg) scale(.88)}30%,70%{transform:none}100%{transform:perspective(600px) rotateY(38deg) scale(.88)}}
+
+/* Yangi yil bezagi */
+.ny{--pine:#1d4433}
+.ny .btn:not(.ghost),.ny .track,.ny .points,.ny .wallet,.ny .chips button[aria-current=true]{background:var(--pine)}
+.ny .tabbar::before{content:"";position:absolute;inset:-5px 0 auto;height:10px;pointer-events:none;background:radial-gradient(circle at 15px 5px,#c8402f 3.5px,#0000 4px),radial-gradient(circle at 45px 5px,#d9a441 3.5px,#0000 4px),radial-gradient(circle at 75px 5px,#2f7a57 3.5px,#0000 4px);background-size:90px 10px}
+.ny-scene{position:relative;isolation:isolate;overflow:hidden;margin:-14px -16px 0;padding:22px 20px 62px;background:radial-gradient(90% 46% at 50% 34%,#2f6a50,#0000),linear-gradient(#12302a,#1d4433);--tx:0;--ty:0}
+.ny-scene .brand{padding:34px 0 20px}.ny-scene .brand img{width:196px;filter:brightness(0) invert(1) sepia(.18)}
+.ny-scene h1{position:relative;z-index:4;color:#fdf0e1;text-align:center;font-size:clamp(25px,8.2vw,32px);margin-top:22px}
+.ny-scene .hero p{top:62px}
+.snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.drift{position:absolute;left:0;bottom:-1px;width:100%;height:40px;fill:var(--cream);z-index:4}
+.branch{position:absolute;top:-10px;width:min(46%,215px);transform:translate(calc(var(--tx)*-7px),calc(var(--ty)*-5px));transition:transform .18s ease-out}.branch.left{left:-12px}.branch.right{right:-12px;scale:-1 1}
+.ball{position:absolute;top:0;width:var(--s);margin-left:calc(var(--s)/-2);height:calc(var(--drop) + var(--s));transform-origin:50% 0;z-index:2;translate:calc(var(--tx)*var(--d)*-12px) 0}
+.ball::before{content:"";position:absolute;left:50%;top:0;width:1px;height:var(--drop);background:#d9b36c}
+.ball::after{content:"";position:absolute;left:50%;top:calc(var(--drop) - 5px);width:26%;height:8px;translate:-50%;border-radius:2px 2px 0 0;background:linear-gradient(90deg,#8d6426,#f0d08c,#8d6426)}
+.ball i{position:absolute;bottom:0;left:0;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle at calc(34% + var(--tx)*14%) calc(28% + var(--ty)*14%),#fff 0 5%,#fff0 20%),radial-gradient(circle at 74% 84%,var(--c3),#0000 34%),radial-gradient(circle at 38% 32%,var(--c1),var(--c2) 78%);box-shadow:0 8px 14px #0005}
+.ball.gold{--c1:#f3cf84;--c2:#8a5d1c;--c3:#ffe3a8}.ball.red{--c1:#d9503d;--c2:#5f140d;--c3:#f08a6f}.ball.cream{--c1:#fffaf0;--c2:#b39a7a;--c3:#fff}
+.garland{position:absolute;top:-4px;left:0;width:100%;transform:translateZ(24px);pointer-events:none;color:#ffd77a;overflow:visible}.garland circle{fill:currentColor}.garland .glow{opacity:.35}.garland g:nth-of-type(3n+1){color:#ff7a62}.garland g:nth-of-type(3n+2){color:#9be0b4}
+@media (prefers-reduced-motion:no-preference){
+ html:not(.flat) .ball{animation:swing 3.6s ease-in-out infinite alternate}
+ html:not(.flat) .garland g{animation:bulb 2.4s ease-in-out infinite}
+}
+@keyframes swing{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@keyframes bulb{50%{opacity:.35}}
+@media (max-width:359px){.ny-scene .brand img{width:160px}.ny-scene .hero-tab .btn{padding:0 10px}.ball.cream{display:none}}

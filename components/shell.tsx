@@ -4,6 +4,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
 import { webApp } from "./client";
 import { useMotion } from "./fx";
+import { useNewYear } from "./newyear";
 import { StoreProvider, useStore } from "./store";
 import { Icon, Load } from "./ui";
 
@@ -21,6 +22,8 @@ function Frame({ children }: { children: ReactNode }) {
     return () => w.BackButton.offClick(back);
   }, [root, router]);
   useMotion(menu?.settings.effects ?? true);
+  const festive = useNewYear() !== null && !path.startsWith("/admin");
+  useEffect(() => { document.documentElement.classList.toggle("ny", festive); }, [festive]);
   useEffect(() => { window.scrollTo(0, 0); }, [path]);
   return (
     <>

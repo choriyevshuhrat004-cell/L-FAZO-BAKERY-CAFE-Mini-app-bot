@@ -19,4 +19,9 @@ export function formatDay(s: string, lang: Lang = "uz", weekday = true) {
 export const formatStamp = (iso: string, lang: Lang = "uz") => formatDay(tashkent(new Date(iso).getTime()), lang, false);
 /** Bugundan boshlab keyingi kunlar. */
 export const nextDays = (from: number, count: number) => Array.from({ length: count }, (_, i) => tashkent(Date.now() + (from + i) * 864e5).slice(0, 10));
+/** Yangi yil mavsumi (1-dekabrdan 14-yanvargacha): kutilayotgan yoki yangi kelgan yil, aks holda null. */
+export function newYearOf(day: string) {
+  const [y, m, d] = day.slice(0, 10).split("-").map(Number);
+  return m === 12 ? y + 1 : m === 1 && d <= 14 ? y : null;
+}
 export const TIMES = Array.from({ length: 48 }, (_, i) => `${String(i >> 1).padStart(2, "0")}:${i % 2 ? "30" : "00"}`);

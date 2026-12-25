@@ -32,10 +32,16 @@ export function useMotion(on: boolean) {
   }, [on]);
 }
 
+/** Elementga --tx/--ty qiyalik qiymatlarini berib turadi. */
+export function useTiltVars<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+  useEffect(() => { const el = ref.current!; items.add(el); return () => { items.delete(el); }; }, []);
+  return ref;
+}
+
 /** Ichidagi qatlamlar telefon qiyalashi yoki barmoq harakatiga qarab buriladi. */
 export function Tilt({ className = "", children }: { className?: string; children: ReactNode }) {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => { const el = ref.current!; items.add(el); return () => { items.delete(el); }; }, []);
+  const ref = useTiltVars<HTMLDivElement>();
   const free = () => { const el = ref.current!; delete el.dataset.held; apply(el, 0, 0); };
   return (
     <div ref={ref} className={`tilt ${className}`} onPointerLeave={free} onPointerUp={free} onPointerCancel={free}

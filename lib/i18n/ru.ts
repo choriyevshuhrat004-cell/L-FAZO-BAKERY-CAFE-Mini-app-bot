@@ -7,6 +7,7 @@ export const ru: Partial<Record<TextKey, string>> = {
   "common.retry": "Повторить", "common.loading": "Загрузка", "common.close": "Закрыть", "common.save": "Сохранить", "common.saved": "Сохранено",
   "common.from": "от {sum}", "common.less": "Меньше", "common.more": "Больше", "common.back": "Назад", "common.optional": "необязательно",
   "home.hello": "Здравствуйте, {name}!", "home.order": "Заказать", "home.open": "Открыто 24/7", "home.closed": "Сейчас заказы не принимаем",
+  "ny.title": "С Новым {year} годом!",
   "home.hits": "Часто заказывают", "home.news": "Новости", "home.all": "Все",
   "home.cake": "Торт на заказ", "home.cakeText": "Выберите вес, вкус и надпись",
   "home.table": "Забронировать стол", "home.tableText": "День, время и число гостей",

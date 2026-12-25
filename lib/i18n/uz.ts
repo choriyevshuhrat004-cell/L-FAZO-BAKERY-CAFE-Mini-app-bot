@@ -5,6 +5,7 @@ export const uz = {
   "common.retry": "Qayta urinish", "common.loading": "Yuklanmoqda", "common.close": "Yopish", "common.save": "Saqlash", "common.saved": "Saqlandi",
   "common.from": "{sum} dan", "common.less": "Kamaytirish", "common.more": "Ko‘paytirish", "common.back": "Orqaga", "common.optional": "ixtiyoriy",
   "home.hello": "Assalomu alaykum, {name}!", "home.order": "Buyurtma berish", "home.open": "24/7 ochiq", "home.closed": "Hozir buyurtma olinmayapti",
+  "ny.title": "Yangi {year}-yil muborak!",
   "home.hits": "Ko‘p buyurtma qilinadi", "home.news": "Yangiliklar", "home.all": "Hammasi",
   "home.cake": "Tortga buyurtma", "home.cakeText": "O‘lchami, ta’mi va yozuvini tanlang",
   "home.table": "Stol band qilish", "home.tableText": "Kun, vaqt va mehmonlar soni",
@@ -61,7 +62,7 @@ export const uz = {
   "adm.category": "Bo‘lim", "adm.variants": "Turlari va narxi", "adm.addVariant": "Tur qo‘shish", "adm.variantUz": "Turi (o‘zbekcha)", "adm.variantRu": "Turi (ruscha)", "adm.sale": "Chegirma, %", "adm.hit": "Bosh sahifada ko‘rsatish", "adm.available": "Sotuvda bor", "adm.visible": "Mijozlarga ko‘rinadi", "adm.delete": "O‘chirish", "adm.deleteAsk": "O‘chirilsinmi?", "adm.changePhoto": "Rasm tanlash",
   "adm.titleUz": "Sarlavha (o‘zbekcha)", "adm.titleRu": "Sarlavha (ruscha)", "adm.textUz": "Matn (o‘zbekcha)", "adm.textRu": "Matn (ruscha)", "adm.promoCat": "Bosilganda ochiladigan bo‘lim", "adm.noCat": "Tanlanmagan",
   "set.open": "Buyurtma olinmoqda", "set.phone": "Telefon", "set.instagram": "Instagram nomi", "set.addressUz": "Manzil (o‘zbekcha)", "set.addressRu": "Manzil (ruscha)", "set.map": "Xarita havolasi", "set.fee": "Yetkazish narxi, so‘m", "set.feeHint": "Bo‘sh qoldirsangiz, «operator aytadi» deb chiqadi", "set.free": "Shu summadan bepul yetkaziladi", "set.min": "Yetkazish uchun eng kam buyurtma",
-  "set.card": "Karta raqami", "set.cardHint": "Bo‘sh bo‘lsa, kartaga o‘tkazma ko‘rinmaydi", "set.cardOwner": "Karta egasi", "set.cashback": "Buyurtmadan ballga qaytadi, %", "set.maxPoints": "Ball bilan to‘lash mumkin bo‘lgan qismi, %", "set.coffee": "Sendvich olganga kofe 50% chegirma", "set.effects": "3D effektlar", "set.cakeDays": "Tort kamida necha kun oldin buyurtma qilinadi",
+  "set.card": "Karta raqami", "set.cardHint": "Bo‘sh bo‘lsa, kartaga o‘tkazma ko‘rinmaydi", "set.cardOwner": "Karta egasi", "set.cashback": "Buyurtmadan ballga qaytadi, %", "set.maxPoints": "Ball bilan to‘lash mumkin bo‘lgan qismi, %", "set.coffee": "Sendvich olganga kofe 50% chegirma", "set.effects": "3D effektlar", "set.newYear": "Yangi yil bezagi (1-dekabrdan 14-yanvargacha)", "set.cakeDays": "Tort kamida necha kun oldin buyurtma qilinadi",
   "adm.makeAdmin": "Admin huquqi", "adm.makeAdminAsk": "{name} admin bo‘lsinmi? U buyurtmalar, mijozlar, narxlar va sozlamalarni ko‘radi va o‘zgartira oladi.", "adm.dropAdminAsk": "{name} endi admin bo‘lmasinmi?",
   "adm.clientRow": "{orders} ta buyurtma, {points} ball",
 };
